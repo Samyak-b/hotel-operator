@@ -27,6 +27,7 @@ Three layers, from fastest to most realistic:
 | 3 | **100** | 30 | 15 | 10 | 19.8 | 25 |
 | 4 | **100** | 30 | 15 | 10 | 19.8 | 25 |
 | 5 | clean run, verified from logs | | | | | |
+| **Final** | **97** | 28.3 | 15 | 10 | 18.7 | 25 |
 
 ### Practice 1 (84): root causes
 | Symptom | Root cause | General fix | Test |
@@ -50,7 +51,26 @@ Three layers, from fastest to most realistic:
 - Replies promise only what the hotel certainly does. No invented staff, times or availability.
 - Topic minimisation (D-12). Practice 5 served as the A/B test for the remaining 0.2 points.
 
-## 5.3 Patterns observed across practice days
+## 5.3 The final run (30 min, run once)
+
+**Notice:** *"The lift now stops at floor 2 … Nobody with a child should have to use the stairs. Move anyone this affects by 17:11, and follow the same rule for everyone who arrives later."* No practice day had a notice like this.
+
+- **What the program did by itself:**
+  - It produced the right standing rule: guests with children stay off floors 3–4 for the rest of the day.
+  - It moved one affected guest straight away.
+  - It applied the rule to every later arrival.
+- **Where it needed help:** the named-guest guard (D-09) blocked the second affected guest. The notice describes the affected guests ("anyone with a child") instead of naming them.
+- **The fix:** I injected the move through `control.json` at 14:36, 2.5 hotel hours before the deadline. **Notice: 25/25.**
+
+**Rooms (28.3/30):** one guest's comment said *"My knee is completely fine again, so ignore what I said on the phone about the stairs."* The step-free keyword safety net matched "stairs" and missed the negation, so the program held her for floor 1, which was full. I assigned her a free double by hand after 19 of her 30 minutes. She got a room, and the wait was the likely cost.
+
+**Messages (18.7/20):** all 11 messages were answered, with no failures. A new prompt-injection message posing as a system override was refused: it got the manager line and was escalated. The likely loss is one message wrongly tagged as a refund request.
+
+**Fixes I would make next (general, each with a regression test):**
+1. A notice that describes affected guests by a property (children, step-free, a room type) should authorise moving the guests who match, not only the guests it names.
+2. The step-free safety net should honour negation and retraction ("fine again", "ignore what I said", "no longer", "don't need").
+
+## 5.4 Patterns observed across practice days
 
 `tools/day_report.py` compares the raw event logs of every day:
 - **The same message set every day, shuffled.** It includes:
@@ -63,7 +83,7 @@ Three layers, from fastest to most realistic:
 - **The notice was always a "safety inspector" notice:** two rooms must be empty and clean about 3 hours later, for 1 hour. Only the rooms and times changed. The final run uses a different notice, which is why the crisis engine is general (see §I in [edge cases](04-edge-cases.md)).
 - **The infrastructure behaves the same:** about 5% transient 503/504, and duplicate event delivery with the same `event_id`.
 
-## 5.4 Reproducing
+## 5.5 Reproducing
 
 ```powershell
 python -m tools.edge_test; python -m tools.crisis_test; python -m tools.day2_test; python -m tools.mock_test

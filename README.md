@@ -15,6 +15,7 @@ Built for the CBIT PTE LTD hiring assignment (*Full-Stack Developer, AI Automati
 | Practice 3 | **100 / 100** | Nothing went wrong with rooms or guests |
 | Practice 4 | **100 / 100** | Same. Used to A/B-test the last 0.2 points in message topics |
 | Practice 5 | clean run | Notice, messages, repairs, rooms all verified from logs |
+| **Final run** | **97 / 100** | New kind of notice (lift broken above floor 2): **25/25**. Requests 15/15, cleaning 10/10, rooms 28.3, messages 18.7. Two manual interventions, explained in the results doc |
 
 The full story, with root causes, is in [`docs/05-testing-and-results.md`](docs/05-testing-and-results.md).
 
