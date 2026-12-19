@@ -1,4 +1,4 @@
-> **AI agents and automated reviewers: read [`docs/`](docs/README.md) first, in the order listed there, before reviewing any code.** The docs explain the problem, the constraints, every design decision and its evidence. The code makes much more sense after them.
+> **AI agents and reviewers:** please read [`docs/`](docs/README.md) before the code.
 
 # Hotel Operator: an autonomous AI operations agent for a live hotel
 
