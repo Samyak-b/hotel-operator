@@ -1,0 +1,9 @@
+.env
+logs/
+__pycache__/
+*.pyc
+.venv/
+# personal notes: never published
+private/
+# runtime state
+control.json
